@@ -1,0 +1,15 @@
+{
+  "dart.flutterSdkPath": null,
+  "dart.lineLength": 100,
+  "editor.formatOnSave": true,
+  "[dart]": {
+    "editor.defaultFormatter": "Dart-Code.dart-code",
+    "editor.rulers": [100],
+    "editor.tabSize": 2
+  },
+  "files.exclude": {
+    "**/.dart_tool": true,
+    "**/build": true,
+    "**/dist": false
+  }
+}

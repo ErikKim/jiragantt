@@ -1,0 +1,106 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "flutter: pub get",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["pub", "get"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "drift: build_runner (one-shot)",
+      "type": "shell",
+      "command": "dart",
+      "args": [
+        "run",
+        "build_runner",
+        "build",
+        "--delete-conflicting-outputs"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "drift: build_runner (watch)",
+      "type": "shell",
+      "command": "dart",
+      "args": [
+        "run",
+        "build_runner",
+        "watch",
+        "--delete-conflicting-outputs"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "flutter: analyze",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["analyze"],
+      "group": "test",
+      "problemMatcher": ["$dart-build_runner"]
+    },
+    {
+      "label": "flutter: test",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["test"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "windows: portable build",
+      "type": "shell",
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/build_windows.ps1"
+        ]
+      },
+      "command": "echo",
+      "args": ["This task only runs on Windows."],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "detail": "Runs scripts/build_windows.ps1 — portable bundle at dist/jiragantt-windows-x64/"
+    },
+    {
+      "label": "windows: portable build (zip)",
+      "type": "shell",
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/build_windows.ps1",
+          "-Zip"
+        ]
+      },
+      "command": "echo",
+      "args": ["This task only runs on Windows."],
+      "problemMatcher": []
+    },
+    {
+      "label": "windows: run portable exe",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/dist/jiragantt-windows-x64/jiragantt.exe"
+      },
+      "command": "echo",
+      "args": ["This task only runs on Windows."],
+      "dependsOn": ["windows: portable build"],
+      "problemMatcher": []
+    }
+  ]
+}
